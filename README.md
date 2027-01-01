@@ -6,14 +6,15 @@ Built with **Next.js (App Router) + TypeScript** by [Shimul Dey](https://shimuld
 
 > Ask it about pricing, refunds, integrations or GDPR for "NovaDesk" (a fictional SaaS helpdesk). Every answer is grounded in retrieved knowledge-base articles, with source chips shown under the reply. If the knowledge base doesn't cover a question, the copilot says so instead of hallucinating.
 
-<!-- Add screenshots here after first run:
+<!-- Add screenshots here after first run: -->
+
 ![Chat UI](public/screenshot-chat.png)
-![Source citations](public/screenshot-sources.png)
--->
+
+<!-- ![Source citations](public/screenshot-sources.png) -->
 
 ## ✨ Features
 
-- **Mini-RAG grounding** — transparent keyword retrieval over an in-repo FAQ dataset; the system prompt is built from the top-matching articles, and the model is instructed to answer *only* from that context
+- **Mini-RAG grounding** — transparent keyword retrieval over an in-repo FAQ dataset; the system prompt is built from the top-matching articles, and the model is instructed to answer _only_ from that context
 - **Source citations** — every assistant reply shows which knowledge-base articles it used
 - **Zero-config demo mode** — with no API key set, the app composes realistic grounded answers locally, so `npm install && npm run dev` just works
 - **Live LLM mode** — set `OPENAI_API_KEY` and the same flow calls any OpenAI-compatible chat-completions endpoint via `fetch` (no SDK lock-in); provider errors degrade gracefully back to demo mode
@@ -58,26 +59,26 @@ cp .env.example .env.local
 npm run dev
 ```
 
-| Env var | Required | Default | Description |
-| --- | --- | --- | --- |
-| `OPENAI_API_KEY` | No | — | Without it, demo mode is used |
-| `OPENAI_MODEL` | No | `gpt-4o-mini` | Chat model name |
-| `OPENAI_BASE_URL` | No | `https://api.openai.com/v1` | Any OpenAI-compatible endpoint |
+| Env var           | Required | Default                     | Description                    |
+| ----------------- | -------- | --------------------------- | ------------------------------ |
+| `OPENAI_API_KEY`  | No       | —                           | Without it, demo mode is used  |
+| `OPENAI_MODEL`    | No       | `gpt-4o-mini`               | Chat model name                |
+| `OPENAI_BASE_URL` | No       | `https://api.openai.com/v1` | Any OpenAI-compatible endpoint |
 
 ### Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | ESLint (Next.js core-web-vitals) |
-| `npm run typecheck` | `tsc --noEmit` (strict) |
+| Command             | Description                      |
+| ------------------- | -------------------------------- |
+| `npm run dev`       | Start the dev server             |
+| `npm run build`     | Production build                 |
+| `npm run start`     | Serve the production build       |
+| `npm run lint`      | ESLint (Next.js core-web-vitals) |
+| `npm run typecheck` | `tsc --noEmit` (strict)          |
 
 ## 🧠 How the grounding works
 
 1. The user's question is tokenised and scored against each FAQ entry (keyword, title and body matches).
-2. The top 3 entries become the *only* allowed context in the system prompt, with explicit instructions: be concise, use exact numbers, never invent policies, admit gaps and offer a human agent.
+2. The top 3 entries become the _only_ allowed context in the system prompt, with explicit instructions: be concise, use exact numbers, never invent policies, admit gaps and offer a human agent.
 3. The reply returns with its source article titles, rendered as citation chips in the UI.
 4. In demo mode, the same retrieved articles are composed into a realistic answer locally — so reviewers see the full UX and grounding behaviour without needing a key.
 
