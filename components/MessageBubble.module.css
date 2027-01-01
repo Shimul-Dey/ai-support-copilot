@@ -1,0 +1,100 @@
+.row {
+  display: flex;
+  gap: 0.75rem;
+  animation: fadeUp 0.25s ease both;
+}
+
+.rowUser {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+}
+
+.rowUser .avatar {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+.body {
+  max-width: 78%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rowUser .body {
+  align-items: flex-end;
+}
+
+.bubble {
+  padding: 0.8rem 1rem;
+  border-radius: 1.1rem;
+  line-height: 1.55;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubbleAssistant {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-left-radius: 0.3rem;
+  color: #e7eaf3;
+}
+
+.bubbleUser {
+  background: linear-gradient(135deg, #4f46e5, #0891b2);
+  border-top-right-radius: 0.3rem;
+  color: #fff;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sourcesLabel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b93a7;
+}
+
+.chip {
+  font-size: 0.72rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.chipDemo {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
