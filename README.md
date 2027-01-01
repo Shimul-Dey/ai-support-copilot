@@ -104,7 +104,6 @@ Open to freelance & contract engagements building AI-powered web products.
 
 - 🌐 Portfolio: https://shimuldey.vercel.app/
 - 💼 LinkedIn: https://www.linkedin.com/in/shimuldey/
-- ✉️ shimuldeycs@gmail.com
 
 ## 📄 License
 
